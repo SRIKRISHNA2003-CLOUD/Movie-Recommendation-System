@@ -1,0 +1,5 @@
+.streamlit/secrets.toml
+.idea/
+__pycache__/
+*.pyc
+similarity.pkl
