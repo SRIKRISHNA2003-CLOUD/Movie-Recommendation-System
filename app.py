@@ -3,20 +3,20 @@ import pickle
 import pandas as pd
 import os
 import gdown
+import requests
+
 # Load movie data
 movies_dict = pickle.load(open('movies_dict.pkl', 'rb'))
 movies = pd.DataFrame(movies_dict)
 
 # Load similarity matrix
-FILE_URL = "https://drive.google.com/uc?id=1Zn1L5d3jWRZdSUDl9dRKJL8UjO0462q5"
-
+FILE_URL = "https://huggingface.co/SRIKRISHNA-HUGING/movie-recommendation-files/resolve/main/similarity%20(1).pkl"
 if not os.path.exists("similarity.pkl"):
-    gdown.download(
-        url=FILE_URL,
-        output="similarity.pkl",
-        quiet=False
-    )
-
+    with requests.get(FILE_URL, stream=True) as r:
+        r.raise_for_status()
+        with open("similarity.pkl", "wb") as f:
+            for chunk in r.iter_content(chunk_size=8192):
+                f.write(chunk)
 similarity = pickle.load(open("similarity.pkl", "rb"))
 
 import requests
