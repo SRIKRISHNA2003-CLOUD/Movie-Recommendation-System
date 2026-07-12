@@ -2,7 +2,6 @@ import streamlit as st
 import pickle
 import pandas as pd
 import os
-import gdown
 import requests
 
 # Load movie data
@@ -11,15 +10,18 @@ movies = pd.DataFrame(movies_dict)
 
 # Load similarity matrix
 FILE_URL = "https://huggingface.co/SRIKRISHNA-HUGING/movie-recommendation-files/resolve/main/similarity%20(1).pkl"
-if not os.path.exists("similarity.pkl"):
-    with requests.get(FILE_URL, stream=True) as r:
-        r.raise_for_status()
-        with open("similarity.pkl", "wb") as f:
-            for chunk in r.iter_content(chunk_size=8192):
-                f.write(chunk)
-similarity = pickle.load(open("similarity.pkl", "rb"))
 
-import requests
+if not os.path.exists("similarity.pkl"):
+    st.info("Downloading similarity matrix for the first time. Please wait...")
+    r = requests.get(FILE_URL, stream=True, timeout=60)
+    r.raise_for_status()
+
+    with open("similarity.pkl", "wb") as f:
+        for chunk in r.iter_content(chunk_size=8192):
+            if chunk:
+                f.write(chunk)
+
+similarity = pickle.load(open("similarity.pkl", "rb"))
 
 API_KEY = st.secrets["API_KEY"]
 
