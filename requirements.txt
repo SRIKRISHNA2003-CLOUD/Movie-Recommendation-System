@@ -1,6 +1,6 @@
 
-numpy==2.1.0
-pandas==2.2.2
-requests==2.32.3
-scikit-learn==1.7.1
-streamlit==1.49.0
+numpy
+pandas
+requests
+scikit-learn
+streamlit
